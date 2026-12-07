@@ -78,9 +78,12 @@ export function toggleBridge(i1,i2){
         if(edge.count===1){
             // upgrade to weight 2 only if they both have some remaining degree
             if (i1.remaining <= 0 || i2.remaining <= 0){
-                console.log("cant add edge, no remaining degree");
+                // can't double it, so remove the single bridge instead
+                game.bridges = game.bridges.filter(e => e!==edge);
+                i1.remaining++;
+                i2.remaining++;
                 return;
-            } 
+            }
             edge.count = 2;
         }
             

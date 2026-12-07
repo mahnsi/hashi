@@ -210,9 +210,9 @@ function isConnected(){
             }
         }
     }
-    console.log("visited: ", visited.size, "total: ", adj.length);
+    console.log("visited: ", visited.size, "total: ", Object.keys(adj).length);
     // if we visited all the nodes, then the graph is connected
-    if(visited.size === adj.length){
+    if(visited.size === Object.keys(adj).length){
         console.log("graph is connected - win");
         return true;
     } 
@@ -220,5 +220,7 @@ function isConnected(){
     console.log("graph is not one connected component");
     return false;
 }
+
+document.getElementById("reset").addEventListener("click", newGame);
 
 newGame();

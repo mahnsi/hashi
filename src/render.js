@@ -4,6 +4,8 @@ import {handleCellClick} from "./controller.js";
 export function render(){
     renderGrid();
     renderBridges();
+    document.getElementById("message").hidden = !game.won;
+    document.getElementById("grid").classList.toggle("won", game.won);
 }
 
 function renderGrid(){

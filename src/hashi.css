@@ -98,6 +98,16 @@ body {
     border-right: 2px solid #000;
 }
 
+.message {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* board is locked after a win */
+.grid.won .cell {
+    cursor: default;
+}
+
 button {
     padding: 10px 20px;
     font-size: 14px;

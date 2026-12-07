@@ -5,7 +5,8 @@ export const GRID_SIZE = 7;
 export const game = {
     islands: [], //nodes
     bridges: [], //edges
-    selected: null
+    selected: null,
+    won: false
 };
 
 const puzzles = [ // required = the number in the circle
@@ -45,6 +46,7 @@ function newGame(){
 
     game.bridges = [];
     game.selected = null;
+    game.won = false;
 
     render();
 }

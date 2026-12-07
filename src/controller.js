@@ -3,6 +3,8 @@ import {render} from "./render.js";
 
 export function handleCellClick(row,col){
 
+    if(game.won) return; // board is locked after a win, until a new game
+
     const island = islandAt(row,col);
     if(!island) return;
 
@@ -18,8 +20,7 @@ export function handleCellClick(row,col){
         if(canConnect(game.selected,island)){
             toggleBridge(game.selected,island);
             if (checkWin()){
-                // TODO: handle
-                console.log("win!");
+                game.won = true;
             }
         }
             
